@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- PRIVACY LOCK: this line forbids the page to contact any other computer. A CV cannot be sent anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>RestyleCV</title>
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,/*ICON*/">
+<meta name="author" content="Suyog Kadam 779">
+<meta name="description" content="Upload or paste your CV, see it in 28 formats and download it as Word or PDF. No AI, no account, no login. Developed by Suyog Kadam 779.">
+<style>/*FONTS*/
+/*CSS*/</style>
+</head>
+<body>
+<div class="view" id="start">
+<aside class="side">
+<div class="brand disp"><!--LOGO-->RestyleCV</div>
+<div class="fld"><div class="lab">1. Add your CV</div>
+<div class="in2" id="way"><button type="button" data-w="file" aria-pressed="true">Upload</button><button type="button" data-w="text" aria-pressed="false">Paste text</button></div>
+<div id="wfile" class="fld"><input class="vh" id="cv" type="file" accept=".docx,.pdf,.txt,.md"><label class="drop" for="cv" id="drop"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="stroke:var(--c-acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg><span><b id="fname">Choose a file</b><span>Word (.docx) works best. PDF is fine too.</span></span></label></div>
+<div id="wtext" class="fld" hidden><textarea id="ptext" style="height:250px" aria-label="Your CV text" placeholder="Copy the text of your CV and paste it here. It helps to keep titles such as Experience, Education and Skills on their own line."></textarea><button type="button" class="yb" id="usetext">Use this text</button></div>
+<div class="hint" id="finfo" aria-live="polite"></div>
+<div class="err" id="err" role="alert" style="color:#FFE3A3"></div>
+<button type="button" class="link" id="check" hidden>Check what was read</button>
+<label class="chk"><input type="checkbox" id="remember"><span>Remember my CV in this browser</span></label></div>
+<div class="fld"><div class="lab">2. Add a photo <small>(optional)</small></div>
+<div class="pho"><img id="pprev" alt=""><div><input class="vh" id="photo" type="file" accept="image/png,image/jpeg,image/webp"><label class="link" for="photo" id="plabel" style="cursor:pointer">Choose a photo</label><button type="button" class="link" id="pdel" hidden>Remove photo</button></div></div>
+<div id="padj" class="fld" hidden><label class="sl"><span>Zoom</span><input type="range" data-ph="zoom" min="1" max="3" step="0.05"></label><label class="sl"><span>Up or down</span><input type="range" data-ph="y" min="0" max="1" step="0.02"></label><label class="sl"><span>Left or right</span><input type="range" data-ph="x" min="0" max="1" step="0.02"></label></div>
+<div class="hint">Only the photo and dark split formats show it.</div></div>
+<button type="button" class="link" id="demo">Try it with a made-up example</button>
+<div class="foot"></div>
+</aside>
+<main class="main">
+<div><h1>Pick a new look for your CV</h1><p class="sub">The text stays yours, only the look changes. No login, no AI, and your CV stays on your computer.</p></div>
+<div class="tabs" id="tabs"></div>
+<div class="pick"><div class="grid" id="grid"></div>
+<div class="big"><div class="disp" id="fmtname" style="font-weight:700;font-size:26px;line-height:1.2"></div>
+<div class="mini" id="bigmini"></div>
+<button type="button" class="go" id="create">Use this format</button><button type="button" class="ghost" id="resume" hidden>Continue with the CV I was editing</button>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b style="font-size:15px">Paper</b><div class="seg" id="paper"><button type="button" data-p="a4">A4</button><button type="button" data-p="us">US Letter</button></div></div></div></div>
+</main></div>
+<div class="view" id="edit" hidden>
+<aside class="side">
+<div class="brand disp"><!--LOGO-->RestyleCV</div>
+<div class="fld"><div class="lab">Sections in your CV</div><div class="secs" id="secs"></div><form class="adds" id="addsec"><select id="newsec" aria-label="Add another section"></select><button class="yb" style="min-height:44px">Add</button></form></div>
+<div class="card hint">Happy with the look? Download the Word file. You can change it later in Word, Google Docs or any AI assistant.</div>
+<div class="foot"></div>
+</aside>
+<main class="main">
+<button type="button" class="ghost" id="back2" style="align-self:flex-start;min-height:46px">← Back to formats</button>
+<div class="head"><div><h1 style="font-size:32px">Your CV in its new look</h1><p class="sub" style="font-size:16px">Click any line below and type.</p></div><div><button type="button" class="ghost" id="pdf">Save as PDF</button><button type="button" class="go" id="word" style="min-height:50px;font-size:17px">Download Word file</button></div></div>
+<div class="msg" id="msg" role="status"></div>
+<div id="barbox"><div class="bar" id="bar"><div class="slimrow"><button type="button" id="stools" aria-expanded="false">Show tools</button><span id="squick"></span><button type="button" id="sundo">Undo</button><button type="button" id="sredo">Redo</button><button type="button" class="w" id="sword">Download Word file</button></div><div class="full ttabs" id="ttabs"><button type="button" data-tab="look" aria-pressed="true">Look</button><button type="button" data-tab="text" aria-pressed="false">Text</button><button type="button" data-tab="pagetab" aria-pressed="false">Page</button><button type="button" data-tab="phototab" aria-pressed="false">Photo</button><button type="button" data-tab="find" aria-pressed="false">Find</button><span id="count"></span><button type="button" id="undo">Undo</button><button type="button" id="redo">Redo</button></div>
+<div class="tools full tab" id="look">
+<label>Format<select id="tfmt"></select></label><label>Font<select id="tfont"></select></label>
+<div class="f">Text size<div class="step"><button type="button" id="minus" aria-label="Smaller text">&minus;</button><output id="osize"></output><button type="button" id="plus" aria-label="Bigger text">+</button></div></div>
+<label>Line spacing<input type="range" id="tline" min="1.05" max="1.6" step="0.05"></label>
+<div class="f"><span id="acclab">Title color</span><div class="sw" id="accents"></div></div>
+<div class="f" id="areabox"><span id="arealab"></span><div class="sw" id="areas"></div></div></div>
+<div class="full tab" id="text" hidden>
+<div class="sel" id="sel"><select id="tstyle" aria-label="Style of this line"><option value="line">Normal text</option><option value="b">Bullet point</option><option value="n">Numbered line</option><option value="h2">Section title</option></select></div>
+<div class="row3" id="linkrow" hidden><span>Link</span><input type="text" id="linkurl" placeholder="https://…" aria-label="Web address or email"><button type="button" id="linkok">Set link</button><button type="button" id="linkno">Remove link</button></div>
+<div class="row3" id="row3"><i id="lspot" hidden></i><span>Align</span><select id="alfor" aria-label="What to align"><option value="line">this line</option><option value="sec">whole section</option></select><i id="alspot" hidden></i><span>Move line</span><button type="button" id="mup" aria-label="Move line up" title="Move line up">↑</button><button type="button" id="mdown" aria-label="Move line down" title="Move line down">↓</button></div></div>
+<div class="tools full tab" id="pagetab" hidden>
+<label>Margins<select id="pmar"><option value="0.5">Narrow</option><option value="">Normal</option><option value="0.9">Wide</option></select></label>
+<label>Spacing<select id="pgap"><option value="0.6">Tight</option><option value="1">Normal</option><option value="1.5">Airy</option></select></label>
+<label>Paper<select id="ppap"><option value="a4">A4</option><option value="us">US Letter</option></select></label>
+<label class="cb"><input type="checkbox" id="pnum">Page numbers</label></div>
+<div class="full tab" id="phototab" hidden><div class="hint2" id="phint"></div>
+<div class="tools" id="phtools"><div class="f">Photo<div class="row3"><label for="photo" class="lb" id="plabel2">Choose a photo</label><button type="button" id="pdel2">Remove</button></div></div>
+<label>Zoom (crop)<input type="range" data-ph="zoom" min="1" max="3" step="0.05"></label><label>Up or down<input type="range" data-ph="y" min="0" max="1" step="0.02"></label><label>Left or right<input type="range" data-ph="x" min="0" max="1" step="0.02"></label>
+<label>Size<input type="range" id="psize" min="56" max="150" step="2"></label><label>Shape<select id="pshape"><option value="round">Round</option><option value="square">Square</option><option value="rect">Upright</option></select></label></div></div>
+<div class="row3 full tab" id="find" hidden><input type="text" id="ffind" placeholder="Find" aria-label="Find"><button type="button" id="fnext">Next</button><input type="text" id="frep" placeholder="Replace with" aria-label="Replace with"><button type="button" id="fone">Replace</button><button type="button" id="fall">Replace all</button><span id="fmsg" role="status"></span></div></div></div>
+<div class="stage" id="stage"><div class="scale" id="scale"><div class="doc" id="doc" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Your CV" spellcheck="false"></div></div></div>
+</main></div>
+<dialog id="dlg" aria-labelledby="dlgt"><div class="dlg"><h2 id="dlgt">This is what the app read</h2>
+<p>Look through it once and correct mistakes here. <code>#</code> starts a section, <code>##</code> starts a job or project (title | company, place | dates), <code>-</code> starts a bullet point.</p>
+<textarea id="mtext" aria-label="Your CV as text" spellcheck="false"></textarea><div class="row"><button type="button" class="ghost" id="dcancel">Cancel</button><button type="button" class="go" id="dsave" style="min-height:50px">Save</button></div></div></dialog>
+<dialog id="after" aria-labelledby="aftert"><div class="ahead"><span class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><h2 id="aftert">Your CV is ready</h2><p id="afterp"></p></div></div>
+<div class="next"><div class="disp nq">What would you like to do next?</div>
+<button type="button" id="akeep"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></span><span><b>Keep editing</b><small>Go back to this CV.</small></span></button>
+<button type="button" id="ahome"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg></span><span><b>Go to the home page</b><small>Your CV stays, so you can try another format.</small></span></button>
+<button type="button" id="anew"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3zM12 10v7M8.5 13.5h7"/></svg></span><span><b>Build a new CV</b><small>Starts empty. This CV is removed from the app.</small></span></button></div></dialog>
+/*SCRIPTS*/
+</body></html>
