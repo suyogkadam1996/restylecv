@@ -39,7 +39,7 @@ You can also download `RestyleCV.html` and open it on your computer. It works wi
 
 ## Architecture
 
-![Architecture: one HTML file in the browser, without a server and without AI](docs/images/architecture.png)
+![Architecture: one HTML file in the browser, without a server and without AI](docs/images/architecture.svg)
 
 Everything is in one HTML file. A security rule in the page blocks connections to other computers, so your CV cannot be sent anywhere. The online version is hosted by GitHub, which can see that someone opened the page, but not your CV.
 
