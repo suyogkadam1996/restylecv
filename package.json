@@ -1,0 +1,14 @@
+{
+  "name": "restylecv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Give your CV a new look, in the browser.",
+  "author": "Suyog Kadam 779",
+  "license": "AGPL-3.0-only",
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.0",
+    "@fontsource-variable/figtree": "^6.0.0",
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^3.11.174"
+  }
+}
