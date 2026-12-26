@@ -46,12 +46,12 @@ s.arrow([(1465, Y - 60), (1465, 32), (345, 32), (345, Y - 35)], label="a new CV"
 open(HERE / "process-flow.svg", "w").write(s.render())
 
 # ======================= 2. ARCHITECTURE =======================
-a = SVG(1480, 510)
-for x, label in [(110, "People"), (345, "Interfaces"), (715, "Core"), (1085, "AI models"), (1330, "Data")]:
+a = SVG(1360, 510)
+for x, label in [(110, "People"), (345, "Interfaces"), (715, "Core"), (1210, "Data")]:
     a.add(f'<text x="{x}" y="36" text-anchor="middle" font-family="{FONT}" font-size="12" font-weight="700" '
           f'letter-spacing="1.5" fill="{MUTED}">{label.upper()}</text>')
-a.add(f'<rect x="215" y="56" width="970" height="400" rx="16" fill="#fcfdfe" stroke="{BLUE}" stroke-width="1.8" stroke-dasharray="8 6"/>')
-a.text(700, 484, "One HTML file in the person's own browser. A security rule blocks every connection to other computers.", size=14, weight=600, color=BLUE)
+a.add(f'<rect x="215" y="56" width="750" height="400" rx="16" fill="#fcfdfe" stroke="{BLUE}" stroke-width="1.8" stroke-dasharray="8 6"/>')
+a.text(590, 484, "One HTML file in the person's own browser. A security rule blocks every connection to other computers.", size=14, weight=600, color=BLUE)
 a.box(110, 270, 150, 60, ["Person", "with a CV"], fill=GREEN_BG, stroke=GREEN, r=26)
 a.box(345, 170, 190, 80, ["First page", "add the CV · photo ·", "pick a format"])
 a.box(345, 370, 190, 80, ["CV page", "toolbar · sections ·", "download"])
@@ -63,16 +63,15 @@ for y, lines in [(150, ["1 · Read (read.js)", "Word, PDF or text → name, sect
     a.box(715, y, 410, 56, lines, stroke=BLUE)
 for y in (150, 230, 310):
     a.arrow([(715, y + 28), (715, y + 50)])
-a.box(1085, 270, 150, 74, ["None", "no AI is used"], fill="#fafafa", stroke=LINE, dash="5 4")
-a.box(1330, 150, 210, 60, ["The person's CV file", "Word, PDF or copied text"])
-a.box(1330, 270, 210, 60, ["Browser storage", "only with \"Remember my CV\""], dash="5 4")
-a.box(1330, 390, 210, 60, ["Finished CV", "Word file or PDF"])
+a.box(1210, 150, 210, 60, ["The person's CV file", "Word, PDF or copied text"])
+a.box(1210, 270, 210, 60, ["Browser storage", "only with \"Remember my CV\""], dash="5 4")
+a.box(1210, 390, 210, 60, ["Finished CV", "Word file or PDF"])
 a.arrow([(185, 255), (248, 200)])
 a.arrow([(185, 285), (248, 345)])
 a.arrow([(440, 170), (508, 155)])
 a.arrow([(449, 364), (508, 320)], both=True)
-a.arrow([(1225, 140), (922, 140)], label="read in the browser", label_at=(1070, 140))
-a.arrow([(1330, 229), (1330, 205), (942, 205)], dashed=True, both=True, label="optional", label_at=(1070, 205))
-a.arrow([(920, 390), (1223, 390)], label="download", label_at=(1070, 390))
+a.arrow([(1105, 140), (922, 140)], label="upload", label_at=(1035, 140))
+a.arrow([(1210, 229), (1210, 205), (942, 205)], dashed=True, both=True, label="optional", label_at=(1035, 205))
+a.arrow([(920, 390), (1103, 390)], label="download", label_at=(1035, 390))
 open(HERE / "architecture.svg", "w").write(a.render())
 print("written")
